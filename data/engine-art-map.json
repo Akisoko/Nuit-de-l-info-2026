@@ -1,0 +1,602 @@
+[
+  {
+    "scene": "hall",
+    "spot": {
+      "type": "door",
+      "target": "science",
+      "label": "Comprendre",
+      "x": 55,
+      "y": 183,
+      "w": 145,
+      "h": 320,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "hall-1",
+    "x": 49,
+    "y": 143,
+    "w": 157,
+    "h": 366
+  },
+  {
+    "scene": "hall",
+    "spot": {
+      "type": "door",
+      "target": "health",
+      "label": "Soigner",
+      "x": 280,
+      "y": 183,
+      "w": 145,
+      "h": 320,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "hall-2",
+    "x": 274,
+    "y": 143,
+    "w": 157,
+    "h": 366
+  },
+  {
+    "scene": "hall",
+    "spot": {
+      "type": "door",
+      "target": "planet",
+      "label": "Préserver",
+      "x": 505,
+      "y": 183,
+      "w": 145,
+      "h": 320,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "hall-3",
+    "x": 499,
+    "y": 143,
+    "w": 157,
+    "h": 366
+  },
+  {
+    "scene": "hall",
+    "spot": {
+      "type": "door",
+      "target": "people",
+      "label": "Coopérer",
+      "x": 730,
+      "y": 183,
+      "w": 145,
+      "h": 320,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "hall-4",
+    "x": 724,
+    "y": 143,
+    "w": 157,
+    "h": 366
+  },
+  {
+    "scene": "hall",
+    "spot": {
+      "type": "door",
+      "target": "atelier",
+      "label": "Atelier",
+      "x": 1040,
+      "y": 218,
+      "w": 120,
+      "h": 285,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "hall-5",
+    "x": 1034,
+    "y": 178,
+    "w": 132,
+    "h": 331
+  },
+  {
+    "scene": "hall",
+    "spot": {
+      "type": "npc",
+      "target": "curator",
+      "label": "L’archiviste",
+      "x": 902,
+      "y": 315,
+      "w": 120,
+      "h": 265,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "hall-6",
+    "x": 930,
+    "y": 315,
+    "w": 72,
+    "h": 262
+  },
+  {
+    "scene": "science",
+    "spot": {
+      "type": "door",
+      "target": "hall",
+      "label": "Vestibule",
+      "x": 25,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "science-1",
+    "x": 19,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "science",
+    "spot": {
+      "type": "archive",
+      "target": "higgs",
+      "label": "La particule manquante",
+      "x": 190,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2012",
+      "number": "01",
+      "era": "real"
+    },
+    "asset": "science-2",
+    "x": 158,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "science",
+    "spot": {
+      "type": "archive",
+      "target": "ligo",
+      "label": "Écouter l’espace-temps",
+      "x": 460,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2016",
+      "number": "02",
+      "era": "real"
+    },
+    "asset": "science-3",
+    "x": 428,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "science",
+    "spot": {
+      "type": "archive",
+      "target": "webb",
+      "label": "Remonter à l’aube",
+      "x": 730,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2022",
+      "number": "03",
+      "era": "real"
+    },
+    "asset": "science-4",
+    "x": 698,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "science",
+    "spot": {
+      "type": "door",
+      "target": "health",
+      "label": "Soigner",
+      "x": 1064,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "science-5",
+    "x": 1058,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "health",
+    "spot": {
+      "type": "door",
+      "target": "hall",
+      "label": "Vestibule",
+      "x": 25,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "health-1",
+    "x": 19,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "health",
+    "spot": {
+      "type": "archive",
+      "target": "ips",
+      "label": "Réinventer la cellule",
+      "x": 190,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2006",
+      "number": "01",
+      "era": "real"
+    },
+    "asset": "health-2",
+    "x": 158,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "health",
+    "spot": {
+      "type": "archive",
+      "target": "mrna",
+      "label": "Le message qui protège",
+      "x": 460,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2020",
+      "number": "02",
+      "era": "real"
+    },
+    "asset": "health-3",
+    "x": 428,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "health",
+    "spot": {
+      "type": "archive",
+      "target": "care",
+      "label": "Le soin à portée de main",
+      "x": 730,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2042",
+      "number": "03",
+      "era": "future"
+    },
+    "asset": "health-4",
+    "x": 698,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "health",
+    "spot": {
+      "type": "door",
+      "target": "planet",
+      "label": "Préserver",
+      "x": 1064,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "health-5",
+    "x": 1058,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "planet",
+    "spot": {
+      "type": "door",
+      "target": "hall",
+      "label": "Vestibule",
+      "x": 25,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "planet-1",
+    "x": 19,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "planet",
+    "spot": {
+      "type": "archive",
+      "target": "paris",
+      "label": "Un accord pour la Terre",
+      "x": 190,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2015",
+      "number": "01",
+      "era": "real"
+    },
+    "asset": "planet-2",
+    "x": 158,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "planet",
+    "spot": {
+      "type": "archive",
+      "target": "water",
+      "label": "Chaque goutte compte",
+      "x": 460,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2031",
+      "number": "02",
+      "era": "future"
+    },
+    "asset": "planet-3",
+    "x": 428,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "planet",
+    "spot": {
+      "type": "archive",
+      "target": "microgrid",
+      "label": "L’énergie en commun",
+      "x": 730,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2038",
+      "number": "03",
+      "era": "future"
+    },
+    "asset": "planet-4",
+    "x": 698,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "planet",
+    "spot": {
+      "type": "door",
+      "target": "people",
+      "label": "Coopérer",
+      "x": 1064,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "planet-5",
+    "x": 1058,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "people",
+    "spot": {
+      "type": "door",
+      "target": "hall",
+      "label": "Vestibule",
+      "x": 25,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "people-1",
+    "x": 19,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "people",
+    "spot": {
+      "type": "archive",
+      "target": "malaria",
+      "label": "Une protection de plus",
+      "x": 190,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2021",
+      "number": "01",
+      "era": "real"
+    },
+    "asset": "people-2",
+    "x": 158,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "people",
+    "spot": {
+      "type": "archive",
+      "target": "library",
+      "label": "La bibliothèque sans frontières",
+      "x": 460,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2035",
+      "number": "02",
+      "era": "future"
+    },
+    "asset": "people-3",
+    "x": 428,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "people",
+    "spot": {
+      "type": "archive",
+      "target": "repair",
+      "label": "Le droit de faire durer",
+      "x": 730,
+      "y": 147,
+      "w": 238,
+      "h": 350,
+      "year": "2046",
+      "number": "03",
+      "era": "future"
+    },
+    "asset": "people-4",
+    "x": 698,
+    "y": 80,
+    "w": 302,
+    "h": 432
+  },
+  {
+    "scene": "people",
+    "spot": {
+      "type": "door",
+      "target": "atelier",
+      "label": "Atelier",
+      "x": 1064,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "people-5",
+    "x": 1058,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "atelier",
+    "spot": {
+      "type": "door",
+      "target": "hall",
+      "label": "Vestibule",
+      "x": 25,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "atelier-1",
+    "x": 19,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  },
+  {
+    "scene": "atelier",
+    "spot": {
+      "type": "activity",
+      "target": "quiz",
+      "label": "Terminal de mémoire",
+      "x": 220,
+      "y": 140,
+      "w": 330,
+      "h": 365,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "atelier-2",
+    "x": 220,
+    "y": 140,
+    "w": 330,
+    "h": 365
+  },
+  {
+    "scene": "atelier",
+    "spot": {
+      "type": "activity",
+      "target": "capsule",
+      "label": "Capsule temporelle",
+      "x": 650,
+      "y": 140,
+      "w": 330,
+      "h": 365,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "atelier-3",
+    "x": 650,
+    "y": 140,
+    "w": 330,
+    "h": 365
+  },
+  {
+    "scene": "atelier",
+    "spot": {
+      "type": "door",
+      "target": "people",
+      "label": "Coopérer",
+      "x": 1064,
+      "y": 227,
+      "w": 111,
+      "h": 270,
+      "year": "",
+      "number": "",
+      "era": ""
+    },
+    "asset": "atelier-4",
+    "x": 1058,
+    "y": 187,
+    "w": 123,
+    "h": 316
+  }
+]

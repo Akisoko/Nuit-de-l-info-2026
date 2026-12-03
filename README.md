@@ -1,55 +1,81 @@
-# Horizon 2046 — Les choses qui restent / V6 Studio
+# Horizon Studio 08 — moteur Point & Click 2D
 
-Jeu d’aventure Point & Click 2D pour la Nuit de l’Info 2026. La V6 conserve les dessins et les contenus de la V5, mais passe à une interface occupant la fenêtre et ajoute un éditeur visuel de scènes.
+Moteur générique de jeux d'aventure. Le musée Horizon 2046 est un projet d'exemple intégralement décrit en JSON. Le jeu et l'éditeur utilisent les mêmes données et le même moteur d'exécution. Les décors du musée ont été décomposés en fonds et calques indépendants (portes, tableaux, terminaux, archiviste).
 
-## Installation sur XAMPP
+## Installation XAMPP
 
-1. Sauvegarder le projet précédent.
-2. Extraire l’archive dans `C:\xampp\htdocs\n2i`, au même niveau que `composer.json`. Conserver `vendor/` si Twig est déjà installé.
-3. Si nécessaire seulement : `composer install` (PHP 8.1+).
-4. Démarrer Apache ; ouvrir `http://n2i.local/` si le VirtualHost pointe vers `public`, ou `http://localhost/n2i/public/`.
-5. Actualiser avec Ctrl+F5.
+1. Sauvegarder `C:\xampp\htdocs\n2i` et extraire l'archive à la racine du dossier (au niveau de `composer.json`). Conserver `vendor/`.
+2. Si Twig est absent : `composer install`. PHP >= 8.1. Aucune nouvelle dépendance.
+3. Ouvrir `http://n2i.local/` (ou `http://localhost/n2i/public/`) puis Ctrl+F5.
+4. Cliquer sur Studio ou ouvrir `http://n2i.local/?studio` directement.
+5. `?play` affiche le projet publié sans bouton Studio et sans surcharge locale. `?legacy` ouvre la V6 conservée.
 
-Aucune nouvelle dépendance. Le bouton « Plein écran » utilise l’API native du navigateur si celle-ci est disponible. La scène conserve son ratio 1200 × 680 (pas de déformation ni de recadrage), d’où des bandes latérales ou verticales selon la taille de l’écran. Sur mobile, le mode paysage est conseillé.
+## Guide de création
 
-## Jouer
+- **Configuration** : titre, résolution logique, vitesse de marche, personnage jouable, scène de départ, couleurs, police et étiquettes. Changer la résolution ne redimensionne pas automatiquement les coordonnées existantes.
+- **Ressources** : importer des images (PNG, JPEG, WebP, GIF, SVG) et des sons pris en charge par le navigateur, remplacer un fichier, prévisualiser. Taille max 15 Mo par fichier ; pour les gros projets, préférer l'export JSON au stockage local.
+- **Personnages** : sprite, portrait, images de marche, FPS. Les calques de scène peuvent également avoir leurs propres séquences d'images.
+- **Scènes** : fond, musique, calques avec image ou personnage, position X/Y, taille, opacité, ordre d'affichage, zones invisibles, glisser-déposer et redimensionnement, grille, zoom, départ, ligne de marche horizontale, limites et événement d'entrée. Chaque zone ou calque peut définir des actions au clic, au clic droit et lors de l'utilisation d'un objet. L'éditeur permet de placer des calques devant ou derrière le joueur via l'ordre d'affichage (le joueur est à z=900).
+- **Objets** : nom, description, icône, empilage. **Combinaisons** : choisir deux objets et associer un événement.
+- **Variables** : nombres, booléens (interrupteurs) ou chaînes de texte. `{{identifiant}}` dans les textes est remplacé par la valeur de la variable.
+- **Événements** : commandes dans l'ordre, conditions ET, branche Sinon, exécution unique. Commandes disponibles : message, dialogue, changement de scène, donner/retirer un objet, affectation/incrémentation de variable, interrupteur, journal, appel d'événement, son, musique, afficher/masquer un calque ou une zone, saisie de texte, attente, déplacement, fin de partie. Les conditions testent une variable, une quantité d'objet ou l'exécution précédente d'un événement. Pour afficher/masquer, saisir l'identifiant affiché dans l'inspecteur de la zone/couche.
+- **Dialogues** : graphe de nœuds, interlocuteur, portrait issu de la fiche personnage, illustration, texte, lien, choix conditionnels, destination et événements par réponse. Sélectionner un nœud du graphe pour l'éditer. Les liens sont créés via le champ Nœud suivant. Le musée et son quiz utilisent ce système.
+- **Tester** lance une nouvelle partie indépendante ; Tester cette scène commence dans la scène sélectionnée. Annuler/Rétablir garde jusqu'à 40 modifications. Vérifier signale les références manquantes. Les identifiants sont stables, les noms sont modifiables. Sauver conserve le projet dans le navigateur, pas sur le serveur.
 
-Cliquer sur le sol pour marcher, sur une porte pour entrer, sur un tableau pour l’inspecter. Le bouton « Objets » permet d'afficher ou masquer les étiquettes. Le bouton « Carnet » ouvre les interactions textuelles et la progression. Les douze fragments, le quiz, les capsules et l’inventaire restent disponibles.
+## Exemple d'énigme prêt à importer
 
-## Horizon / Studio — éditeur de scènes
+`examples/enigme-cle.json` est un petit jeu autonome. Importer dans Studio. Le joueur ramasse une clé et un ruban, les combine en clé identifiée, utilise celle-ci sur la porte, puis entre dans la seconde salle. Les événements, les conditions, l'inventaire et les deux scènes sont modifiables. Cet exemple est volontairement distinct du musée.
 
-Cliquer sur « Éditeur » dans le menu supérieur. Trois espaces : liste des scènes et interactions à gauche, décor au centre, inspecteur à droite.
+## Publier et partager
 
-- Sélectionner une scène : changer son nom, sa description et sa narration à l’entrée. Si la narration est vide, le texte original reste utilisé pour les six scènes d’origine.
-- Sélectionner un décor existant ou importer un PNG, JPG, WebP de 2 Mo maximum. L’image sera ajustée au ratio de la scène ; privilégier un décor 1200 × 680.
-- Créer une scène avec « + Nouvelle scène ». Elle est accessible depuis le plan ; créer une porte dans une autre scène pour y accéder naturellement. Les scènes `hall` et `atelier` sont obligatoires.
-- Ajuster le départ du personnage, la hauteur du sol (depuis le haut) et la taille du personnage en pourcentage de la scène.
-- Créer une interaction avec « + Zone interactive ». Choisir son nom, son action et sa destination : porte vers une scène, archive existante, archiviste, quiz/capsule ou dialogue libre. La voix et le texte personnalisé sont facultatifs sauf pour le dialogue libre.
-- Glisser la zone sur le décor ; tirer le carré inférieur droit pour la redimensionner. L’aimant aligne sur des pas de 10 px ; les champs X/Y/L/H permettent une saisie précise.
-- « Appliquer & jouer » valide la configuration et recharge les scènes sans perdre la progression de la visite. La version est sauvegardée dans le stockage local si disponible.
-- « Exporter JSON » crée un fichier `game-project.json` contenant les scènes, interactions et images personnalisées. « Importer » charge un fichier exporté. Il faut ensuite appliquer.
-- « Revenir au projet d’origine » charge la configuration du serveur dans l’éditeur ; appliquer pour l’activer et retirer la surcharge locale.
+Exporter JSON embarque les images et sons dans un seul fichier. Pour publier via XAMPP, remplacer `data/game-v7.json` par le JSON exporté (le nom doit être exact). L'URL `?play` utilise cette version serveur, indépendamment des sauvegardes locales de l'éditeur. Exporter HTML crée un jeu autonome avec ressources intégrées, sans bouton Studio, qui peut être distribué sans PHP. Pour continuer à modifier un projet exporté, conserver aussi le JSON. Les projets V6 locaux ne sont pas migrés automatiquement ; l'ancien musée est disponible via `?legacy`. Pas de collaboration simultanée : utiliser le JSON et Git.
 
-### Travail en équipe et publication
+## Architecture
 
-L’éditeur ne modifie aucun fichier serveur par lui-même. Pour publier une configuration commune : exporter le JSON puis le placer dans `data/game-project.json` sur le projet PHP. Le serveur injecte cette configuration dans le HTML ; les visiteurs sans surcharge locale la chargent automatiquement. Les modifications locales ont priorité ; revenir au projet d’origine pour adopter une nouvelle version serveur. Ne pas modifier le fichier JSON avec des données non fiables. Versionner le JSON avec Git et éviter les modifications simultanées sur la même configuration.
+- `public/assets/engine/model.js` : schéma, contrôles et export des ressources.
+- `public/assets/engine/runtime.js` : moteur d'exécution et sauvegardes de parties.
+- `public/assets/engine/editor.js` : éditeur visuel, inspecteurs et historique.
+- `public/assets/engine/main.js` : lancement et export HTML.
+- `public/assets/engine/engine.css` : interface et jeu.
+- `public/assets/engine-art/` : illustrations du musée décomposées en éléments.
+- `data/game-v7.json` : toutes les données du nouveau musée.
+- `templates/pages/studio.html.twig` : page Twig, injection JSON sécurisée par PHP.
+- `tools/draw_engine_scenes.py` : source de génération des calques du musée.
 
-Les images importées sont intégrées au JSON en base64. Si le stockage local est plein (notamment après plusieurs images), l’éditeur avertit et conserve la session : exporter le fichier avant de quitter. Une limite de 20 Mo s’applique à l’import JSON. L’éditeur est conçu pour la création de scènes et d’interactions, pas pour l’animation par spritesheet, la physique, un graphe de dialogues à embranchements ou un inventaire d’énigmes. Pour modifier le texte pédagogique des archives et les questions, utiliser les fichiers PHP existants.
+## Tests et limites de la V7 (historique)
 
-## Structure
+Syntaxe JS/PHP, tests Chromium sur HTML injecté : navigation, restauration d'archive, création/annulation de zone, export JSON et HTML, ouverture de l'export, énigme avec inventaire, combinaison, utilisation, conditions, visibilité et transition. Le rendu Twig réel sous XAMPP, la persistance native et la lecture audio restent à vérifier. Le serveur de test ne permet pas la navigation normale, donc les tests utilisent `set_content`. Pas de moteur de dessin intégré, d'édition image par image des spritesheets, de navigation sur polygone/pathfinding, de courbes d'animation, de scripting visuel avancé ou d'édition collaborative. Il s'agit d'une base complète pour les mécanismes usuels d'un point & click 2D à écrans fixes, pas d'un remplacement exhaustif d'un moteur commercial.
 
-- `data/scenes.php` : scènes de départ, coordonnées fixes 1200 × 680.
-- `data/game-project.json` : configuration commune facultative, exportée depuis Studio.
-- `data/exhibits.php`, `rooms.php`, `questions.php` : contenus pédagogiques.
-- `public/assets/js/project.js` : modèle de scène, validation et rendu dynamique.
-- `public/assets/js/editor.js` : éditeur, glisser-déposer, import/export, sauvegarde.
-- `public/assets/js/game.js` : moteur 2D, marche, interactions et transitions.
-- `public/assets/css/fullscreen.css` : interface de jeu plein écran de fenêtre.
-- `public/assets/css/editor.css` : interface de création.
-- `templates/partials/editor.html.twig` : structure de Studio.
-- `public/assets/scenes/` : illustrations SVG, personnage et portraits.
-- `tools/draw_scenes.py` : régénération des illustrations.
+# Nouveautés Studio 08
 
-## Vérifications et limites
+La V8 conserve le format JSON version 2 et les projets V7. Les trois collections `timelines`, `scripts`, `interfaces` sont ajoutées automatiquement à l'ouverture des anciens projets ; les scènes sans `walkMesh` conservent leur déplacement horizontal. Le nom historique `data/game-v7.json` est maintenu afin de ne pas casser le déploiement. Si une sauvegarde V7 du navigateur masque le projet d'exemple V8, exportez-la d'abord ; importez ensuite `examples/laboratoire-v8.json` pour voir les nouveautés préconfigurées.
 
-Syntaxe PHP et JavaScript vérifiée. Chromium : tests du rendu compatible Twig en HTML autonome avec stockage local simulé ; navigation, restauration des 12 fragments, quiz, filtres, édition de scène, glisser-déposer et redimensionnement, création de salle et de dialogue, export/import et rejet d'un JSON invalide, rechargement de la configuration, affichage mobile. Le rendu Twig natif, le stockage natif et la publication PHP d'un JSON exporté doivent être vérifiés sur XAMPP, le serveur local de test et Composer étant indisponibles ici. `php tests/smoke.php` permet de vérifier Twig après installation.
+## Six nouveaux espaces
+
+- **Sprites** : sélectionner un personnage, charger son sprite existant ou importer une planche quadrillée, dessiner au pixel, gommer, ajouter/retirer des images, prévisualiser avec les FPS, enregistrer les images dans les ressources et affecter la marche du personnage. Export de planche PNG. Les dimensions sont limitées à 512 px par image, et un dessin de travail doit être enregistré pour rejoindre l'historique du projet. Les imports de planche sont découpés uniformément ; les images non alignées doivent être préparées auparavant.
+- **Timeline** : créer une cinématique, choisir la scène, définir sa durée, ajouter une piste par propriété et calque (X, Y, largeur, hauteur, opacité), déplacer le curseur temporel et ajouter des clés, régler leur valeur et leur interpolation (linéaire, douce ou par paliers). Prévisualiser, puis appeler la cinématique avec la commande `Jouer une cinématique` dans un événement ou un graphe. Les transformations affectent la copie d'exécution, pas le JSON source. Elles restent jusqu'à la fin de la partie, mais ne sont pas incluses dans les sauvegardes de partie. Les dialogues/sons/changements de scène se séquencent via les événements ; pas encore de piste audio synchronisée, de caméra ni de courbes Bézier personnalisées.
+- **Navigation 2D** : choisir une scène, activer le contour praticable, vider/redessiner le contour en cliquant, ajouter des obstacles polygonaux, retirer des sommets. Définir un départ intérieur, un pas de grille A* et les positions Y d'approche des interactions. Le mode Tester un chemin attend deux clics. En jeu, le joueur contourne les obstacles et refuse les destinations inaccessibles. Le contour doit être simple, sans auto-intersections, et les obstacles doivent se trouver à l'intérieur. Le pathfinding est discrétisé ; réduire le pas de grille pour les passages étroits (coût de calcul plus élevé). Pas de mise à l'échelle automatique du personnage ni d'obstacles mobiles.
+- **Scripts visuels** : créer un graphe avec des nœuds Action, Condition et Fin. Déplacer les nœuds, sélectionner les liens de sortie, éditer les commandes et les conditions. Appeler avec `Exécuter un graphe visuel`. Les boucles sont limitées à 500 nœuds parcourus et les appels imbriqués à 30 niveaux. Les liaisons se font par listes déroulantes plutôt que par glisser de ports.
+- **Interfaces** : créer un écran actif global ou limité à une scène, placer et déplacer texte, image, bouton ou jauge ; choisir taille, couleur, fond, alignement, conditions. `{{id-variable}}` est remplacé en jeu, la jauge suit une variable numérique. Les boutons déclenchent un événement ou une action système (sauver, charger, journal, recommencer, plein écran). Les éléments sont redimensionnables par valeurs numériques. L'interface personnalisée se superpose à l'interface native ; elle ne remplace pas encore le menu système ou les fenêtres de dialogue.
+- **Collaboration** : publication et récupération de révisions via PHP, avec contrôle de concurrence. Pas de coédition temps réel, de fusion automatique, ni de restauration d'anciennes révisions (le journal conserve les noms et dates des 100 dernières publications, pas leur contenu). Exportez des sauvegardes JSON régulièrement.
+
+## Laboratoire V8
+
+Importez `examples/laboratoire-v8.json`. Le vestibule comporte une caisse à contourner, un HUD de progression, un bouton Cinématique et un bouton Script visuel. Le musée reste disponible avec son contenu d'origine. Le projet laboratoire contient toutes ses images, donc fonctionne aussi en démo HTML. Pour revenir au musée d'origine, rechargez le projet serveur ou importez une sauvegarde JSON.
+
+## Collaboration sur XAMPP
+
+Dans votre VirtualHost Apache existant, ajoutez ces directives (choisissez une vraie clé longue et aléatoire, différente de l'exemple) :
+
+```apache
+SetEnv HORIZON_COLLAB_KEY "REMPLACER-PAR-UNE-CLE-LONGUE-ET-ALEATOIRE"
+SetEnv HORIZON_COLLAB_DIR "C:/xampp/horizon-collab-data"
+```
+
+Créez `C:/xampp/horizon-collab-data` si nécessaire, avec droits d'écriture pour Apache. Ce dossier doit rester **hors de htdocs**. Redémarrez Apache. Tous les membres doivent utiliser le même serveur Apache (pas leur propre `localhost`), le même nom de projet et la même clé. Pour une utilisation en réseau local, configurez l'adresse du serveur et les permissions réseau/pare-feu selon votre environnement. Ne publiez pas cette interface sur Internet en HTTP ; utilisez HTTPS, authentification individuelle et contrôle d'accès pour un déploiement public. Le modèle actuel repose sur une clé commune ; le nom de contributeur est déclaratif. La clé n'est pas exportée dans le projet.
+
+Dans Studio : Collaboration → nom du projet (lettres/chiffres/tirets), votre nom, clé → Connecter / récupérer → Publier ma version. Si un autre membre a publié depuis la dernière récupération, le serveur répond 409 et ne modifie rien. Exportez votre JSON local avant de récupérer la version serveur. Cette publication collaborative ne remplace pas automatiquement le projet public `?play` : exportez la version validée puis remplacez `data/game-v7.json`.
+
+## Vérifications V8
+
+Test Chromium sur HTML autonome : ouverture des six onglets, dessin et affectation de deux images, création d'un bouton d'interface, import du laboratoire, exécution du graphe conditionnel, lecture de la cinématique, déplacement autour d'un obstacle. Test du serveur PHP local : GET, publication, récupération, refus d'une révision obsolète (409), refus d'une mauvaise clé (403). Syntaxe JS (bundle ES module) et PHP contrôlées. Le rendu Twig et le fonctionnement réseau de XAMPP sous Windows restent à vérifier sur votre installation.
