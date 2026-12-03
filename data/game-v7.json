@@ -2080,7 +2080,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-science"
+            }
+          ]
         },
         {
           "id": "zone-2",
@@ -2100,7 +2106,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-health"
+            }
+          ]
         },
         {
           "id": "zone-3",
@@ -2120,7 +2132,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-planet"
+            }
+          ]
         },
         {
           "id": "zone-4",
@@ -2140,7 +2158,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-people"
+            }
+          ]
         },
         {
           "id": "zone-5",
@@ -2160,7 +2184,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-atelier"
+            }
+          ]
         },
         {
           "id": "zone-6",
@@ -2180,7 +2210,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "talk",
+              "event": "talk-curator"
+            }
+          ]
         }
       ],
       "spots": []
@@ -2216,7 +2252,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-hall"
+            }
+          ]
         },
         {
           "id": "zone-2",
@@ -2236,7 +2278,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-higgs"
+            }
+          ]
         },
         {
           "id": "zone-3",
@@ -2256,7 +2304,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-ligo"
+            }
+          ]
         },
         {
           "id": "zone-4",
@@ -2276,7 +2330,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-webb"
+            }
+          ]
         },
         {
           "id": "zone-5",
@@ -2296,7 +2356,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-health"
+            }
+          ]
         }
       ],
       "spots": []
@@ -2332,7 +2398,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-hall"
+            }
+          ]
         },
         {
           "id": "zone-2",
@@ -2352,7 +2424,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-ips"
+            }
+          ]
         },
         {
           "id": "zone-3",
@@ -2372,7 +2450,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-mrna"
+            }
+          ]
         },
         {
           "id": "zone-4",
@@ -2392,7 +2476,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-care"
+            }
+          ]
         },
         {
           "id": "zone-5",
@@ -2412,7 +2502,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-planet"
+            }
+          ]
         }
       ],
       "spots": []
@@ -2448,7 +2544,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-hall"
+            }
+          ]
         },
         {
           "id": "zone-2",
@@ -2468,7 +2570,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-paris"
+            }
+          ]
         },
         {
           "id": "zone-3",
@@ -2488,7 +2596,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-water"
+            }
+          ]
         },
         {
           "id": "zone-4",
@@ -2508,7 +2622,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-microgrid"
+            }
+          ]
         },
         {
           "id": "zone-5",
@@ -2528,7 +2648,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-people"
+            }
+          ]
         }
       ],
       "spots": []
@@ -2564,7 +2690,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-hall"
+            }
+          ]
         },
         {
           "id": "zone-2",
@@ -2584,7 +2716,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-malaria"
+            }
+          ]
         },
         {
           "id": "zone-3",
@@ -2604,7 +2742,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-library"
+            }
+          ]
         },
         {
           "id": "zone-4",
@@ -2624,7 +2768,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "read-repair"
+            }
+          ]
         },
         {
           "id": "zone-5",
@@ -2644,7 +2794,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-atelier"
+            }
+          ]
         }
       ],
       "spots": []
@@ -2680,7 +2836,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-hall"
+            }
+          ]
         },
         {
           "id": "zone-2",
@@ -2700,7 +2862,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "quiz-start"
+            }
+          ]
         },
         {
           "id": "zone-3",
@@ -2720,7 +2888,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "examine",
+              "event": "capsule"
+            }
+          ]
         },
         {
           "id": "zone-4",
@@ -2740,7 +2914,13 @@
           "frames": [],
           "fps": 6,
           "z": 2,
-          "opacity": 1
+          "opacity": 1,
+          "verbActions": [
+            {
+              "verb": "enter",
+              "event": "go-people"
+            }
+          ]
         }
       ],
       "spots": []
@@ -2874,6 +3054,82 @@
           "conditions": []
         }
       ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "restore-all",
+      "name": "Les choses qui restent",
+      "description": "Retrouver les douze fragments de mémoire dans le musée.",
+      "hint": "Visite les quatre galeries et examine leurs archives.",
+      "initial": "active",
+      "objectives": [
+        {
+          "id": "restore-3",
+          "name": "3 fragments restaurés",
+          "conditions": [
+            {
+              "kind": "var",
+              "target": "fragments",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "restore-6",
+          "name": "6 fragments restaurés",
+          "conditions": [
+            {
+              "kind": "var",
+              "target": "fragments",
+              "op": "gte",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "restore-9",
+          "name": "9 fragments restaurés",
+          "conditions": [
+            {
+              "kind": "var",
+              "target": "fragments",
+              "op": "gte",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "id": "restore-12",
+          "name": "12 fragments restaurés",
+          "conditions": [
+            {
+              "kind": "var",
+              "target": "fragments",
+              "op": "gte",
+              "value": 12
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verbs": [
+    {
+      "id": "examine",
+      "name": "Examiner",
+      "fallback": "Rien de particulier."
+    },
+    {
+      "id": "enter",
+      "name": "Entrer",
+      "fallback": "Ce passage ne mène nulle part."
+    },
+    {
+      "id": "talk",
+      "name": "Parler",
+      "fallback": "Personne ne répond."
     }
   ]
 }

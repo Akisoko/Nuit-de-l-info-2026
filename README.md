@@ -1,4 +1,4 @@
-# Horizon Studio 08 — moteur Point & Click 2D
+# Horizon Studio 10 — moteur Point & Click 2D
 
 Moteur générique de jeux d'aventure. Le musée Horizon 2046 est un projet d'exemple intégralement décrit en JSON. Le jeu et l'éditeur utilisent les mêmes données et le même moteur d'exécution. Les décors du musée ont été décomposés en fonds et calques indépendants (portes, tableaux, terminaux, archiviste).
 
@@ -79,3 +79,37 @@ Dans Studio : Collaboration → nom du projet (lettres/chiffres/tirets), votre n
 ## Vérifications V8
 
 Test Chromium sur HTML autonome : ouverture des six onglets, dessin et affectation de deux images, création d'un bouton d'interface, import du laboratoire, exécution du graphe conditionnel, lecture de la cinématique, déplacement autour d'un obstacle. Test du serveur PHP local : GET, publication, récupération, refus d'une révision obsolète (409), refus d'une mauvaise clé (403). Syntaxe JS (bundle ES module) et PHP contrôlées. Le rendu Twig et le fonctionnement réseau de XAMPP sous Windows restent à vérifier sur votre installation.
+
+# Studio 09 — Creative Studio
+
+La V9 conserve les projets V7/V8 (format 2). Deux nouveaux onglets complètent Sprites, Timeline et Interfaces.
+
+- **Atelier graphique** : crayon, gomme, pipette, remplissage, ligne, rectangle, ellipse, épaisseur de pinceau, calques (visibilité, opacité, ordre), annuler/rétablir local, symétrie horizontale, import d'une image, animation par images, onion skin, prévisualisation, PNG et spritesheet. « Sauver le dessin éditable » enregistre un document de dessin dans le JSON du projet ; « Enregistrer les images dans le projet » ajoute aussi les images aplaties aux ressources et éventuellement au personnage. L'atelier conserve un seul document de travail par projet. Le format est limité à 1024 × 1024. Le découpage de spritesheets existant reste dans l'onglet Sprites.
+- **Atelier audio** : importer un son, visualiser sa forme d'onde, sélectionner une plage à la souris ou par temps de début/fin, régler gain et fondus, écouter en boucle, exporter WAV PCM 16 bits ou ajouter le montage aux ressources. Montage d'une seule source à la fois, sans édition multipiste ni effets DSP avancés. Les réglages de boucle servent à la préécoute ; le WAV contient la sélection et les fondus, pas de métadonnée de boucle.
+- **Timeline** : rotation des calques, sons synchronisés à un temps précis, volume par son, lecture de la prévisualisation et exécution dans le moteur. Les sons peuvent se superposer. Pas encore d'animation de caméra ni d'édition de courbe Bézier libre.
+- **Interfaces** : éléments Panneau et Saisie, variable textuelle pour la saisie, opacité, ordre d'affichage, boutons de changement d'écran, possibilité de cacher les barres natives. Si vous masquez ces barres, créez un bouton permettant de les réafficher (masquer l'écran personnalisé) ou rechargez la page de test. Les dialogues et l'inventaire natifs ne sont pas encore des composants personnalisables.
+- **Scènes** : rotation, symétrie horizontale et création de modèles de calques (prefabs) réutilisables. Le champ Groupe est une étiquette de classement, pas une hiérarchie de transformation. Les prefabs sont des copies indépendantes, pas des instances liées.
+
+Installation identique à la V8 : conserver vendor, remplacer les fichiers du projet, Ctrl+F5. Exporter son JSON avant de mettre à jour. Pour revenir à un projet antérieur, importer sa sauvegarde. La démo autonome ne nécessite pas PHP ; la collaboration nécessite le serveur.
+
+Vérifications : syntaxe du bundle JS, tests Chromium d'ouverture des ateliers, dessin avec plusieurs calques, enregistrement de ressources, décodage WAV et ajout du montage, création d'un son de timeline et d'un champ de saisie. Le rendu Twig sous XAMPP, les sorties sonores effectives et les scénarios combinant tous les nouveaux réglages n'ont pas fait l'objet d'un test exhaustif.
+
+## V10 — Adventure Engine
+
+Les quatre ateliers de la V9 sont conservés. Le format JSON reste en version 2 : les collections `quests` et `verbs` sont optionnelles et initialisées automatiquement lors du chargement d'un ancien projet.
+
+- **Quêtes** : créer une quête, définir son statut initial, ses objectifs conditionnels et un indice. Une quête active se termine automatiquement lorsque tous ses objectifs (non vides) sont satisfaits. La commande `quest` change explicitement le statut.
+- **Verbes** : créer les verbes dans leur onglet, puis associer un événement à chacun depuis l'inspecteur d'un calque ou d'une zone (Actions par verbe). Le mode Action directe conserve le comportement précédent. Un objet sélectionné dans l'inventaire garde la priorité sur le verbe.
+- **Inventaire** : glisser un objet sur une zone ou sur un autre objet. Clic droit sur un objet pour lire sa description.
+- **Dialogues** : portrait et doublage spécifiques à une réplique ; historique des 200 dernières répliques affiché via Historique. Options de taille et vitesse du texte (0 = instantané).
+- **Calcul** : commande `expression`, cible = variable, expression = nombres, parenthèses, + - * / %, et références `{{id-variable}}`. Aucune exécution de JavaScript arbitraire.
+- **Profondeur** : dans les propriétés de scène, régler Y éloigné, échelle éloignée et ordre du joueur. Sur un maillage de navigation, la taille du sprite varie selon sa position Y. La valeur 0 désactive l'échelle dynamique.
+- **Sauvegarde** : cinq emplacements datés, sauvegarde rapide compatible avec le format antérieur. Options musique et effets indépendantes.
+- **Débogueur** : disponible en mode Tester ; inspection de la scène, des objets, des quêtes, des événements effectués et modification des variables JSON.
+- Le musée livré possède une quête de restauration des douze fragments et trois verbes. Un ancien projet local sauvegardé reste prioritaire ; exporter le JSON avant de réinitialiser le projet local si vous souhaitez retrouver la nouvelle démo.
+
+Tests : syntaxe du bundle JS et des fichiers PHP ; Chromium, avec stockage simulé, pour le journal de quête, ses onglets d'édition, les options, un emplacement de sauvegarde/chargement et le débogueur. Le vrai rendu Twig, l'audio, la persistance navigateur et les nouveaux scénarios complexes restent à vérifier sur XAMPP. Les quatre ateliers n'ont pas fait l'objet d'une nouvelle refonte dans cette version. Les machines à états, PNJ autonomes, mini-jeux génériques, éditeur JS, points d'arrêt, coédition temps réel et exports bureau restent à faire.
+
+## V12 — archive PHP/Twig
+
+Cette archive contient les modules V11 et V12 (toolkit, toolkit-extra, toolkit-logic et expansion) et le template Studio 12. Installer ou conserver vendor (Composer/Twig). Accès : `http://n2i.local/?studio` pour éditer, `http://n2i.local/?play` pour jouer. Exporter le projet JSON existant avant de remplacer les fichiers. Les vérifications de syntaxe PHP et JavaScript ont été effectuées pour cette archive ; le rendu Twig natif et les nouvelles interactions n'ont pas été retestés sur XAMPP. Les limitations fonctionnelles de la V12 demeurent.
