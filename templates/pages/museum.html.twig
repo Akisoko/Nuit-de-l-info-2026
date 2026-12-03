@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block content %}
+    {% include 'sections/game.html.twig' %}
+    <div id="catalogView" hidden>{% include 'sections/archives.html.twig' %}</div>
+    <div id="workshopView" hidden>{% include 'sections/workshop.html.twig' %}</div>
+{% endblock %}
+{% block dialogs %}
+    {% include 'partials/dialogs.html.twig' %}
+    {% include 'partials/game-map.html.twig' %}
+    {% include 'partials/editor.html.twig' %}
+{% endblock %}

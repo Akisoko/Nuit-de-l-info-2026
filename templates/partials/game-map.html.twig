@@ -1,0 +1,10 @@
+<dialog id="mapDialog" aria-labelledby="mapTitle">
+    <div class="dialogbar"><span class="eyebrow">PLAN DU MUSÉE / REZ-DE-CHAUSSÉE</span><button type="button" id="closeMap" aria-label="Fermer le plan">×</button></div>
+    <div class="dialogbody"><h2 id="mapTitle">Où souhaitez-vous aller ?</h2><p>Le vestibule dessert toutes les salles. Les galeries sont aussi reliées entre elles dans le sens de la visite.</p>
+        <div class="floorplan">
+            {% for scene in scenes %}
+                <button type="button" data-map="{{ scene.id }}" class="map-room map-{{ scene.id }}"><span class="map-number">{{ scene.number }}</span><strong>{{ scene.name }}</strong><small data-map-count="{{ scene.id }}"></small></button>
+            {% endfor %}
+        </div><p class="game-note">La salle actuelle est soulignée. Vous pouvez rejoindre directement une autre salle depuis ce plan.</p>
+    </div>
+</dialog>

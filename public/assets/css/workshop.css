@@ -1,0 +1,107 @@
+.split {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 44px;
+    border-top: 2px solid var(--ink);
+}
+
+.feature {
+    padding: 24px 0 0;
+    min-width: 0;
+}
+
+.feature+.feature {
+    border-left: 1px solid var(--line);
+    padding-left: 44px;
+}
+
+.feature h3 {
+    font: normal 34px/1.1 var(--serif);
+    margin: 10px 0 17px;
+}
+
+.feature p {
+    color: var(--muted);
+}
+
+.quiz {
+    display: grid;
+    gap: 8px;
+}
+
+.quiz button {
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 8px;
+}
+
+.quiz small {
+    font: 11px var(--mono);
+    color: var(--accent);
+}
+
+.quiz p {
+    margin: 3px 0 8px;
+    color: var(--ink);
+}
+
+.quiz button.correct {
+    border-left: 4px solid #42734e;
+    opacity: 1;
+}
+
+.quiz button.wrong {
+    border-left: 4px solid var(--accent);
+    opacity: 1;
+}
+
+.capsule textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+}
+
+.capsule .actions {
+    margin: 12px 0;
+}
+
+.capsulelist {
+    list-style: none;
+    padding: 0;
+}
+
+.capsulelist li {
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+}
+
+.capsulelist button {
+    font-size: 12px;
+    padding: 4px 9px;
+    margin-left: 10px;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 40px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footerinner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footerinner strong {
+    font: 700 20px var(--serif);
+    color: var(--ink);
+}
+
+.footerinner a {
+    margin-left: 12px;
+}

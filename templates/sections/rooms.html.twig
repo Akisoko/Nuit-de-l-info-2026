@@ -1,0 +1,15 @@
+<section id="salles" class="wrap">
+<div class="sectionhead">
+<div>
+<div class="eyebrow">01 / Plan du musée</div>
+<h2>Plan des salles</h2>
+</div>
+<p>Chaque collection explore une facette du progrès humain : comprendre, soigner, préserver et coopérer.</p>
+</div>
+<div class="rooms" id="rooms">
+    {% for room in rooms %}
+        {% set room_number = loop.index %}
+        {% include 'components/room.html.twig' %}
+    {% endfor %}
+</div>
+</section>

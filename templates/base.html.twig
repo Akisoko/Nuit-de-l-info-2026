@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4efe4">
+    <title>{% block title %}Horizon 2046 — Musée des possibles{% endblock %}</title>
+    {% for stylesheet in stylesheets %}
+        <link rel="stylesheet" href="assets/css/{{ stylesheet }}.css">
+    {% endfor %}
+</head>
+<body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    {% include 'partials/header.html.twig' %}
+    <main id="main">{% block content %}{% endblock %}</main>
+    {% include 'partials/footer.html.twig' %}
+    {% block dialogs %}{% endblock %}
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

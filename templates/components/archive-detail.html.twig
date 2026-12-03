@@ -1,0 +1,16 @@
+<template data-detail="{{ archive.id }}" data-year="{{ archive.year }}" data-room-name="{{ archive.room_name }}">
+    <div class="exart" style="--roomcolor:{{ archive.room_color }}">
+        <span class="year">{{ archive.year }}</span>
+        <span class="status{% if archive.era == 'future' %} future{% endif %}">{{ archive.detail_status }}</span>
+        {% set icon = archive.icon %}{% include 'components/icon.html.twig' %}
+    </div>
+    <h2 id="detailTitle">{{ archive.title }}</h2><p>{{ archive.short }}</p>
+    <h3>{% if archive.era == 'future' %}Le futur imaginé{% else %}Ce qui s’est passé{% endif %}</h3><p>{{ archive.story }}</p>
+    <h3>Pourquoi c’est important</h3><p>{{ archive.impact }}</p>
+    <h3>Que faire en 2026 ?</h3><p>{{ archive.action }}</p>
+    {% if archive.source %}
+        <p><a href="{{ archive.source }}" target="_blank" rel="noopener noreferrer">Source : {{ archive.sourceName }} ↗</a></p>
+    {% else %}
+        <p class="note">Cette archive est une fiction créée pour le musée. Elle illustre un avenir possible, pas un événement avéré.</p>
+    {% endif %}
+</template>

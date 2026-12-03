@@ -1,0 +1,33 @@
+<section id="archives" class="gallery">
+<div class="wrap">
+<div class="sectionhead">
+<div>
+<div class="eyebrow">02 / Collection permanente</div>
+<h2>Inventaire des archives</h2>
+</div>
+<p>Les archives historiques sont documentées. Les scénarios après 2026 sont des fictions prospectives, pas des prédictions.</p>
+</div>
+<div class="filters"><label class="sr" for="search">Rechercher une archive</label><input id="search" type="search" placeholder="Rechercher une découverte…"><label class="sr" for="roomFilter">Salle</label><select id="roomFilter"><option value="all">Toutes les salles</option>
+{% for room in rooms %}<option value="{{ room.id }}">{{ room.name }}</option>{% endfor %}</select><button data-era="all" aria-pressed="true">Tout</button><button data-era="real" aria-pressed="false">Historique</button><button data-era="future" aria-pressed="false">Futur imaginé</button><button id="unseen" aria-pressed="false">Non restaurées</button>
+</div>
+<div class="timeline" aria-hidden="true">
+<div class="pastline">
+</div>
+<span>2026 / VOUS ÊTES ICI</span>
+<div class="futureline">
+</div>
+</div>
+<div class="timelabel"><span>2006 · HISTOIRE</span><span>2046 · FICTION</span>
+</div>
+<p id="count" role="status" class="note">{{ archive_count }} archives affichées</p>
+<div class="grid" id="grid">
+    {% for archive in archives %}
+        {% include 'components/archive.html.twig' %}
+    {% endfor %}
+    <p class="empty" id="emptyArchives" hidden>Aucune archive ne correspond à ces filtres. Essayez une autre recherche.</p>
+</div>
+<noscript>
+<p>Activez JavaScript pour filtrer les archives, ouvrir les fiches et enregistrer votre visite.</p>
+</noscript>
+</div>
+</section>

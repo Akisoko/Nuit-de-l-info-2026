@@ -1,0 +1,40 @@
+<section id="exploration" class="game-shell" aria-label="Exploration du musée">
+    <div class="game-heading">
+        <div><p class="game-kicker">HORIZON 2046 — LES CHOSES QUI RESTENT</p><h1 id="locationTitle" tabindex="-1">Le vestibule</h1></div>
+        <div class="game-tools"><button id="gameJournal" type="button">Carnet</button><button id="gameLabels" type="button" aria-pressed="true">Objets</button><button id="gameMap" type="button">Plan</button><button id="gameHint" type="button">Indice</button><button id="gameFullscreen" type="button">Plein écran</button></div>
+    </div>
+    <div class="game-layout">
+        <div class="game-main">
+            <div class="scene-frame" id="sceneFrame">
+                {% for scene in scenes %}
+                    <div class="museum-scene" data-scene="{{ scene.id }}" data-name="{{ scene.name }}" data-description="{{ scene.description }}" data-number="{{ scene.number }}"{% if scene.id != 'hall' %} hidden{% endif %}>
+                        <img class="stage-art" src="assets/scenes/{{ scene.id }}.svg" width="1200" height="680" alt="" draggable="false"{% if scene.id != 'hall' %} loading="lazy"{% endif %}>
+                        <button class="walk-ground" type="button" aria-label="Marcher dans la salle" tabindex="-1"></button>
+                        {% for spot in scene.spots %}
+                            <button type="button" class="hotspot hotspot-{{ spot.type }}" data-spot="{{ spot.type }}" data-target="{{ spot.target }}" data-label="{{ spot.label }}" aria-label="{% if spot.type == 'door' %}Entrer : {% elseif spot.type == 'archive' %}Examiner : {% elseif spot.type == 'npc' %}Parler à : {% else %}Utiliser : {% endif %}{{ spot.label }}{% if spot.year %}, {{ spot.year }}{% endif %}" style="--x:{{ spot.x / 12 }}%;--y:{{ spot.y / 6.8 }}%;--w:{{ spot.w / 12 }}%;--h:{{ spot.h / 6.8 }}%;">
+                                <span class="spot-label"><span>{{ spot.label }}</span>{% if spot.type == 'archive' %}<span class="spot-state" aria-hidden="true">+</span>{% endif %}</span>
+                            </button>
+                        {% endfor %}
+                        <div class="actor" aria-hidden="true"><div class="actor-shadow"></div><img src="assets/scenes/traveler.svg" alt="" draggable="false"></div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="scene-caption"><span id="sceneRef">00 / 05</span><span id="sceneFeedback" aria-live="polite">Cliquez sur le sol pour marcher. Sur une porte pour entrer.</span><button id="gameBack" type="button" disabled>Retour</button></div>
+            <section class="story-panel" aria-label="Dialogue" aria-live="polite">
+                <div class="portrait" id="storyPortrait" aria-hidden="true"></div>
+                <div class="story-copy"><p id="storySpeaker">VOUS</p><p id="storyLine">Il y avait une lumière blanche. Puis le silence. Où suis-je ?</p><div id="storyChoices" class="story-choices"></div></div>
+            </section>
+        </div>
+        <details class="game-guide" id="gameGuide">
+            <summary>Carnet de voyage <span id="gameProgress">0 / {{ archive_count }}</span></summary>
+            <div class="guide-top"><span class="game-kicker">FRAGMENTS DE MÉMOIRE</span><span id="roomCounter">00 / 05</span></div>
+            <p id="locationDescription">Vous vous réveillez dans un musée désert.</p>
+            <div id="memoryGrid" class="memory-grid" aria-hidden="true">{% for archive in archives %}<span data-memory="{{ archive.id }}"></span>{% endfor %}</div>
+            <p id="missionText" class="game-note">Retrouvez les douze fragments dispersés dans les salles.</p>
+            <div class="interaction-heading"><strong>Interactions accessibles au clavier</strong></div>
+            <ul id="interactionList" class="interaction-list"></ul>
+            <button type="button" id="startTour" class="guide-tour">Consulter les fiches en visite guidée</button>
+        </details>
+    </div>
+    <noscript><p>JavaScript est nécessaire pour explorer le musée.</p></noscript>
+</section>

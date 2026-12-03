@@ -1,0 +1,195 @@
+:root {
+    --bg: #f4efe4;
+    --panel: #e9e2d3;
+    --ink: #252c26;
+    --muted: #575c50;
+    --line: #aaa697;
+    --accent: #a53b25;
+    --accent-on: #fff8e9;
+    --orange: #a53b25;
+    --paper: #f4efe4;
+    --serif: "Palatino Linotype","Book Antiqua",Palatino,Georgia,"Liberation Serif",serif;
+    --sans: "Trebuchet MS","Gill Sans",Arial,sans-serif;
+    --mono: "Courier New",monospace;
+    color-scheme: light;
+}
+
+:root.dark {
+    --bg: #222a25;
+    --panel: #303a31;
+    --ink: #f2ecdc;
+    --muted: #c8c8b7;
+    --line: #667166;
+    --accent: #f2a28a;
+    --accent-on: #222a25;
+    --orange: #f2a28a;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.58 var(--sans);
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+button,input,select,textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--ink);
+    padding: 10px 15px;
+    border-radius: 0;
+}
+
+button:hover:not(:disabled) {
+    background: var(--panel);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+button[aria-pressed=true],.primary {
+    background: var(--accent);
+    color: var(--accent-on);
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.skip {
+    position: absolute;
+    left: 8px;
+    top: -100px;
+    background: var(--bg);
+    padding: 12px;
+    z-index: 100;
+}
+
+.skip:focus {
+    top: 8px;
+}
+
+.wrap {
+    max-width: 1260px;
+    margin: auto;
+    padding-inline: 48px;
+}
+
+header {
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font: 700 19px/1.05 var(--serif);
+    letter-spacing: -.02em;
+}
+
+.brand small {
+    display: block;
+    font: 10px/1.4 var(--mono);
+    letter-spacing: .04em;
+    margin-top: 5px;
+}
+
+.logo {
+    width: 37px;
+    height: 40px;
+    display: block;
+    color: var(--accent);
+    flex: none;
+}
+
+.logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+nav {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+#access {
+    border: 0;
+    border-left: 1px solid var(--line);
+    padding: 4px 0 4px 15px;
+    font-family: var(--serif);
+    font-size: 20px;
+}
+
+.progress-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 12px var(--mono);
+    white-space: nowrap;
+}
+
+progress {
+    accent-color: var(--accent);
+    width: 64px;
+    height: 6px;
+    border: 0;
+    background: var(--panel);
+}
+
+progress::-webkit-progress-bar {
+    background: var(--panel);
+}
+
+progress::-webkit-progress-value {
+    background: var(--accent);
+}

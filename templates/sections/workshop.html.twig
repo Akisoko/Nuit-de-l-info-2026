@@ -1,0 +1,42 @@
+<section id="atelier" class="wrap">
+<div class="sectionhead">
+<div>
+<div class="eyebrow">03 / Exposition participative</div>
+<h2>L’atelier des visiteurs</h2>
+</div>
+<p>Une réussite n’est pas seulement une invention. C’est aussi une décision collective et une idée transmise.</p>
+</div>
+<div class="split">
+<article class="feature">
+<div class="eyebrow">Test de mémoire</div>
+<h3>Le quiz du voyageur</h3>
+<div id="quiz" class="quiz">
+</div>
+{% for question in questions %}
+    {% set question_number = loop.index %}
+        {% include 'components/question.html.twig' %}
+{% endfor %}
+<template id="quizResult">
+<p>Résultat : <strong data-score></strong>
+</p>
+<p data-result-message>
+</p>
+<button id="retry">Rejouer</button></template>
+<p id="quizFeedback" role="status">
+</p>
+<button id="quizNext" hidden>Question suivante →</button>
+</article>
+<article class="feature capsule">
+<div class="eyebrow">Capsule temporelle / 2046</div>
+<h3>Un message pour demain</h3>
+<p>Quelle réussite aimeriez-vous voir dans vingt ans ? Laissez une idée dans votre carnet de visite.</p>
+<form id="capsuleForm"><label for="message" class="sr">Votre idée pour 2046</label><textarea id="message" maxlength="500" required placeholder="En 2046, j’aimerais que…"></textarea>
+<div class="actions"><button class="primary" type="submit">Sceller ma capsule</button><button type="button" id="exportCapsules">Exporter mes idées</button>
+</div>
+</form>
+<p id="capsuleFeedback" role="status" class="note">Vos messages restent sur cet appareil.</p>
+<ul id="capsules" class="capsulelist">
+</ul>
+</article>
+</div>
+</section>

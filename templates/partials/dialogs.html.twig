@@ -1,0 +1,20 @@
+<dialog id="detail" aria-labelledby="detailTitle">
+<div class="dialogbar"><span class="eyebrow" id="detailLabel"></span><button id="closeDetail" aria-label="Fermer la fiche">✕</button>
+</div>
+<div id="detailBody" class="dialogbody">
+</div>
+<div class="dialogfooter"><button id="prev">← Précédent</button><button id="restore" class="primary">Restaurer ce fragment</button><button id="next">Suivant →</button>
+</div>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="dialogbody">
+<h2 id="settingsTitle">Accessibilité</h2>
+<p>Personnalisez votre visite. Toutes les archives sont lisibles sans son ni animation.</p>
+<div class="actions"><button id="light" aria-pressed="false">Thème papier</button><button id="large" aria-pressed="false">Texte agrandi</button>
+</div>
+<button id="closeSettings">Fermer</button>
+</div>
+</dialog>
+{% for archive in archives %}
+    {% include 'components/archive-detail.html.twig' %}
+{% endfor %}

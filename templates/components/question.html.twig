@@ -1,0 +1,7 @@
+<template data-question data-explanation="{{ question.why }}" data-correct="{{ question.i }}">
+    <small>QUESTION {{ question_number }} / {{ questions|length }}</small>
+    <p>{{ question.q }}</p>
+    {% for answer in question.a %}
+        <button data-answer="{{ loop.index0 }}">{{ answer }}</button>
+    {% endfor %}
+</template>

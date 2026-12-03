@@ -1,0 +1,279 @@
+@media(max-width:950px) {
+    .wrap {
+        padding-inline: 30px;
+    }
+
+    .hero {
+        gap: 32px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-block: 12px;
+    }
+
+    .progress-mini {
+        margin-left: auto;
+    }
+
+    .stripin {
+        flex-wrap: wrap;
+        gap: 8px 20px;
+    }
+
+    .stripin div {
+        width: calc(50% - 10px);
+    }
+
+    .extext {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px 17px;
+    }
+
+    .exfoot {
+        grid-column: 1/-1;
+        grid-row: 3;
+        display: flex;
+        justify-content: space-between;
+        border-left: 0;
+        padding: 0;
+    }
+
+    .exhibit>button {
+        gap: 20px;
+    }
+}
+
+@media(max-width:650px) {
+    .wrap {
+        padding-inline: 20px;
+    }
+
+    .nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .progress-mini {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 10px;
+    }
+
+    nav {
+        grid-row: 2;
+        grid-column: 1/-1;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-block: 36px 22px;
+        gap: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(62px,15vw,95px);
+        margin: 20px 0;
+    }
+
+    .heroart {
+        max-width: 460px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .stripin div {
+        display: block;
+    }
+
+    .strip span {
+        display: block;
+    }
+
+    .sectionhead {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    section {
+        padding-block: 48px;
+    }
+
+    .room {
+        grid-template-columns: 37px 1fr 44px;
+        gap: 4px 12px;
+        padding: 12px 0;
+    }
+
+    .room-index {
+        grid-column: 1;
+        grid-row: 1/3;
+        padding-left: 4px;
+    }
+
+    .roomtext strong {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .roomtext small {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 12px;
+    }
+
+    .roomart {
+        grid-column: 3;
+        grid-row: 1/3;
+    }
+
+    .roomart svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .exhibit>button {
+        grid-template-columns: 96px 1fr;
+        gap: 14px;
+        padding: 14px 0;
+        align-items: start;
+    }
+
+    .exart {
+        min-height: 105px;
+    }
+
+    .exart svg {
+        width: 55px;
+        height: 55px;
+        margin-top: 32px;
+    }
+
+    .year {
+        top: 6px;
+        font-size: 13px;
+    }
+
+    .status {
+        top: 24px;
+        left: 9px;
+        right: auto;
+    }
+
+    .extext {
+        display: block;
+    }
+
+    .extext h3 {
+        margin: 4px 0 7px;
+        font-size: 26px;
+    }
+
+    .extext p {
+        font-size: 13px;
+    }
+
+    .exfoot {
+        margin-top: 9px;
+        display: flex;
+        gap: 6px;
+    }
+
+    .exfoot span:last-child {
+        font-size: 12px;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .feature+.feature {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 25px 0 0;
+    }
+
+    .dialogbody {
+        padding: 20px;
+    }
+
+    .dialogbody .status {
+        left: auto;
+    }
+
+    .dialogfooter {
+        padding: 12px;
+    }
+
+    .dialogfooter button {
+        padding: 8px 9px;
+        font-size: 13px;
+    }
+
+    .footerinner a {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .large .nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .large nav {
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width:370px) {
+    .wrap {
+        padding-inline: 13px;
+    }
+
+    .progress-mini progress {
+        display: none;
+    }
+
+    .brand {
+        gap: 5px;
+    }
+
+    .logo {
+        width: 29px;
+    }
+
+    .exhibit>button {
+        grid-template-columns: 78px 1fr;
+    }
+
+    .filters input {
+        min-width: 100%;
+        width: 100%;
+    }
+
+    .exfoot {
+        flex-wrap: wrap;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        scroll-behavior: auto !important;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}

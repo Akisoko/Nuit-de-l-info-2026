@@ -1,0 +1,13 @@
+<article class="exhibit" style="--roomcolor:{{ archive.room_color }}" data-archive="{{ archive.id }}" data-room="{{ archive.room }}" data-era-type="{{ archive.era }}" data-search="{{ archive.title }} {{ archive.short }} {{ archive.story }} {{ archive.year }} {{ archive.room_name }}">
+    <button data-id="{{ archive.id }}" data-label="{{ archive.year }} : {{ archive.title }}, {{ archive.kind }}" aria-label="{{ archive.year }} : {{ archive.title }}, {{ archive.kind }}">
+        <div class="exart">
+            <span class="year">{{ archive.year }}</span>
+            <span class="status{% if archive.era == 'future' %} future{% endif %}">{{ archive.status }}</span>
+            {% set icon = archive.icon %}{% include 'components/icon.html.twig' %}
+        </div>
+        <div class="extext">
+            <small>{{ archive.room_name }}</small><h3>{{ archive.title }}</h3><p>{{ archive.short }}</p>
+            <div class="exfoot"><span data-restored-label>Fragment à découvrir</span><span>Ouvrir ↗</span></div>
+        </div>
+    </button>
+</article>

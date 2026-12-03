@@ -1,0 +1,5 @@
+<button class="room" data-room="{{ room.id }}" style="--roomcolor:{{ room.color }}">
+    <span class="room-index">0{{ room_number }}</span>
+    <div class="roomart">{% set icon = room.icon %}{% include 'components/icon.html.twig' %}</div>
+    <div class="roomtext"><strong>{{ room.name }}</strong><small>{{ room.desc }}<span>{{ room.count }} archives · Entrer →</span></small></div>
+</button>
