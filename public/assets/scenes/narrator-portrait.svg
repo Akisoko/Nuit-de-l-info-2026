@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 7L7 0M5 9L9 5" stroke="#302b26" stroke-width=".65" opacity=".55"/></pattern><pattern id="cross" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#302b26" stroke-width=".5" opacity=".45"/></pattern><pattern id="paper" width="23" height="19" patternUnits="userSpaceOnUse"><path d="M1 4h3m8 9h2m5-9h2m-16 13h2" stroke="#665746" opacity=".18" stroke-width=".7"/></pattern></defs><rect x="0" y="0" width="160" height="160" fill="#403a33" stroke="#302b26" stroke-width="2" /><ellipse cx="80" cy="80" rx="54" ry="54" fill="none" stroke="#d2c19f" stroke-width="1"/><path d="M24 81Q80 28 136 81Q80 132 24 81Z" fill="#d2c19f" stroke="#b2a386" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="80" cy="81" rx="18" ry="26" fill="#302b26" stroke="#302b26" stroke-width="2"/><ellipse cx="84" cy="74" rx="5" ry="6" fill="#e5dbc0" stroke="none" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><defs>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f5dec4"/>
+    <stop offset="100%" stop-color="#e3be9a"/>
+  </linearGradient>
+  <linearGradient id="travCoat" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#a84938"/>
+    <stop offset="100%" stop-color="#762d22"/>
+  </linearGradient>
+  <linearGradient id="travScarf" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#e8b86d"/>
+    <stop offset="100%" stop-color="#c98d3f"/>
+  </linearGradient>
+  <linearGradient id="curCoat" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e6357"/>
+    <stop offset="100%" stop-color="#314138"/>
+  </linearGradient>
+  <linearGradient id="hairDark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#3b322d"/>
+    <stop offset="100%" stop-color="#221c19"/>
+  </linearGradient>
+  <linearGradient id="hairSilver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ebe4d5"/>
+    <stop offset="100%" stop-color="#bfb49e"/>
+  </linearGradient>
+  <radialGradient id="travBg" cx="50%" cy="38%" r="65%">
+    <stop offset="0%" stop-color="#e9ddc4"/>
+    <stop offset="100%" stop-color="#b9a888"/>
+  </radialGradient>
+  <radialGradient id="curBg" cx="50%" cy="38%" r="65%">
+    <stop offset="0%" stop-color="#dce2d5"/>
+    <stop offset="100%" stop-color="#96a391"/>
+  </radialGradient>
+  <radialGradient id="narBg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#3b352d"/>
+    <stop offset="100%" stop-color="#191612"/>
+  </radialGradient>
+</defs><rect width="160" height="160" rx="18" fill="url(#narBg)"/><circle cx="80" cy="80" r="56" fill="none" stroke="#d9a566" stroke-width="1.5" opacity="0.8"/><circle cx="80" cy="80" r="44" fill="none" stroke="#d9a566" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/><path d="M80 20 V34 M80 126 V140 M20 80 H34 M126 80 H140" stroke="#e7c473" stroke-width="1.8" stroke-linecap="round"/><path d="M80 42 L92 68 L118 80 L92 92 L80 118 L68 92 L42 80 L68 68 Z" fill="#d9a566" stroke="#f5ebd4" stroke-width="1.5" stroke-linejoin="round"/><circle cx="80" cy="80" r="9" fill="#191612" stroke="#f5ebd4" stroke-width="1.8"/></svg>
