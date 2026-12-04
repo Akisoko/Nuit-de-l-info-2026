@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 370" width="120" height="370"><defs>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f5dec4"/>
+    <stop offset="100%" stop-color="#e3be9a"/>
+  </linearGradient>
+  <linearGradient id="travCoat" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#a84938"/>
+    <stop offset="100%" stop-color="#762d22"/>
+  </linearGradient>
+  <linearGradient id="travScarf" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#e8b86d"/>
+    <stop offset="100%" stop-color="#c98d3f"/>
+  </linearGradient>
+  <linearGradient id="curCoat" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e6357"/>
+    <stop offset="100%" stop-color="#314138"/>
+  </linearGradient>
+  <linearGradient id="hairDark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#3b322d"/>
+    <stop offset="100%" stop-color="#221c19"/>
+  </linearGradient>
+  <linearGradient id="hairSilver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ebe4d5"/>
+    <stop offset="100%" stop-color="#bfb49e"/>
+  </linearGradient>
+  <radialGradient id="travBg" cx="50%" cy="38%" r="65%">
+    <stop offset="0%" stop-color="#e9ddc4"/>
+    <stop offset="100%" stop-color="#b9a888"/>
+  </radialGradient>
+  <radialGradient id="curBg" cx="50%" cy="38%" r="65%">
+    <stop offset="0%" stop-color="#dce2d5"/>
+    <stop offset="100%" stop-color="#96a391"/>
+  </radialGradient>
+  <radialGradient id="narBg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#3b352d"/>
+    <stop offset="100%" stop-color="#191612"/>
+  </radialGradient>
+</defs><path d="M51 244 L49 348 M69 244 L71 348" stroke="#2c2d29" stroke-width="14" stroke-linecap="round"/><path d="M51 244 L49 348 M69 244 L71 348" stroke="#241f1c" stroke-width="2" stroke-linecap="round"/><path d="M37 348 H57 V358 H34 Q31 351 37 348 Z M63 348 H84 Q88 358 76 358 H63 Z" fill="#231e1b" stroke="#241f1c" stroke-width="2"/><path d="M78 134 Q90 172 82 206" fill="none" stroke="#2b3830" stroke-width="13" stroke-linecap="round"/><path d="M78 134 Q90 172 82 206" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round"/><rect x="74" y="186" width="18" height="32" rx="2" transform="rotate(10 83 202)" fill="#8c6844" stroke="#241f1c" stroke-width="1.8"/><path d="M40 124 Q60 116 80 124 L89 250 Q60 257 31 250 Z" fill="url(#curCoat)" stroke="#241f1c" stroke-width="2.4" stroke-linejoin="round"/><path d="M49 120 L58 144 L69 120 Z" fill="#efe6d2" stroke="#241f1c" stroke-width="1.6"/><path d="M58 144 V249" stroke="#241f1c" stroke-width="1.5" opacity="0.6"/><circle cx="63" cy="166" r="2.1" fill="#d9b46d"/><circle cx="63" cy="192" r="2.1" fill="#d9b46d"/><rect x="53" y="102" width="14" height="20" rx="5" fill="url(#skin)" stroke="#241f1c" stroke-width="2"/><path d="M37 66 Q37 38 59 38 Q81 38 81 68 Q81 94 69 104 Q55 111 43 101 Q37 90 37 66 Z" fill="url(#skin)" stroke="#241f1c" stroke-width="2.2"/><path d="M79 72 Q85 72 84 80 Q83 87 78 86" fill="#ebc9a6" stroke="#241f1c" stroke-width="1.8"/><path d="M37 62 Q33 40 50 30 Q69 22 83 37 Q90 50 83 74 Q77 52 62 48 Q46 46 37 62 Z" fill="url(#hairSilver)" stroke="#241f1c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="84" cy="46" r="10" fill="url(#hairSilver)" stroke="#241f1c" stroke-width="2"/><path d="M41 66 Q45 64 50 66 M55 66 Q60 64 64 66" fill="none" stroke="#241f1c" stroke-width="1.5" stroke-linecap="round"/><path d="M40 74 Q44 76 48 74 M54 74 Q58 76 62 74" fill="none" stroke="#241f1c" stroke-width="1.8" stroke-linecap="round"/><circle cx="44" cy="74" r="7.5" fill="none" stroke="#b9934c" stroke-width="1.8"/><circle cx="59" cy="74" r="7.5" fill="none" stroke="#b9934c" stroke-width="1.8"/><path d="M51 74 H52 M66 73 L79 71" stroke="#b9934c" stroke-width="1.6"/><path d="M48 76 Q46 83 50 86" fill="none" stroke="#241f1c" stroke-width="1.6" stroke-linecap="round"/><path d="M47 93 Q53 96 59 92" fill="none" stroke="#241f1c" stroke-width="1.7" stroke-linecap="round"/><path d="M43 135 Q28 158 35 188" fill="none" stroke="url(#curCoat)" stroke-width="13" stroke-linecap="round"/><path d="M43 135 Q28 158 35 188" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="191" r="5.8" fill="url(#skin)" stroke="#241f1c" stroke-width="1.8"/></svg>

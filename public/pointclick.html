@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Musée Point & Click</title>
+<style>
+  body { margin:0; background:#0b0f1a; color:#e8eefc; font-family:system-ui,sans-serif; }
+  #stage { position:relative; width:100vw; height:100vh; overflow:hidden; }
+  #scene { width:100%; height:100%; object-fit:cover; }
+  .hotspot { position:absolute; width:60px; height:60px; border-radius:50%; background:rgba(255,215,0,.35); border:2px solid gold; cursor:pointer; transform:translate(-50%,-50%); transition:.2s; }
+  .hotspot:hover { background:rgba(255,215,0,.7); transform:translate(-50%,-50%) scale(1.2); }
+  #dialog { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#111827; padding:16px 24px; border-radius:12px; max-width:600px; display:none; box-shadow:0 10px 30px #0008; }
+  #dialog.show { display:block; }
+  #dialog h3 { margin:0 0 8px; color:gold; }
+  #close { float:right; cursor:pointer; color:#aaa; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="scene" src="assets/scenes/hall.svg" alt="Hall du musée">
+  <div class="hotspot" style="left:25%;top:40%" data-title="Exposition Planète" data-text="Découvrez les innovations spatiales de 2006 à 2046."></div>
+  <div class="hotspot" style="left:50%;top:30%" data-title="Salle Santé" data-text="Les avancées médicales qui ont changé l'humanité."></div>
+  <div class="hotspot" style="left:75%;top:45%" data-title="Atelier" data-text="L'atelier des inventeurs du futur."></div>
+  <div class="hotspot" style="left:40%;top:70%" data-title="Archives" data-text="Les fragments restaurés de notre mémoire."></div>
+</div>
+<div id="dialog"><span id="close">✕</span><h3 id="dtitle"></h3><p id="dtext"></p></div>
+<script>
+  const dialog=document.getElementById('dialog');
+  document.querySelectorAll('.hotspot').forEach(h=>{
+    h.addEventListener('click',()=>{
+      document.getElementById('dtitle').textContent=h.dataset.title;
+      document.getElementById('dtext').textContent=h.dataset.text;
+      dialog.classList.add('show');
+    });
+  });
+  document.getElementById('close').addEventListener('click',()=>dialog.classList.remove('show'));
+</script>
+</body>
+</html>
